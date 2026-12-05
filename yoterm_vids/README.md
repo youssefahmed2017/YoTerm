@@ -13,6 +13,15 @@ Requires YoTerm (for actual display) and Python 3.11+. On any other terminal the
 image sequences are silently ignored, so it degrades to doing nothing rather
 than spewing escape-code garbage.
 
+Playing inside YoTerm, from the bundled `cat.mp4`:
+
+![cat.mp4 playing inside YoTerm](../docs/images/video.gif)
+
+Space pauses it. The scrubber, the time, and a hover preview of another frame
+come up over the picture:
+
+![The same clip paused, with the scrubber and a preview thumbnail](../docs/images/video.png)
+
 ## Status
 
 Built milestone-by-milestone:

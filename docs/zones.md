@@ -19,6 +19,8 @@ That separation is the whole point: the protocol never has to grow a
 `YT;button`, `YT;checkbox` or `YT;window`. An application describes geometry and
 style; new visual effects become shader work, not protocol work.
 
+![Zones in YoTerm: a rounded button with text on top, an overlay, gradient cards, and soft shadows](images/zones.png)
+
 ## The model
 
 ```
@@ -184,6 +186,8 @@ Phase 2/3) for a rounded one. Verified against *real* terminal content (SGR
 background cells, not the zone's own decorative quad): a filled block under a
 `clip:on;radius:N` zone has its corners visibly cut away, while an identical
 unclipped control block next to it stays a sharp rectangle.
+
+![Rounded clip cutting the corners off a block of terminal cells, beside an unclipped block](images/clipping.png)
 
 This is the glyph-batching split predicted above: `_add_cells` routes a cell
 into a per-zone bucket instead of the normal one when it falls inside a
