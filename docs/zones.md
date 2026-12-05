@@ -212,7 +212,7 @@ never forces a full glyph rebuild — the same discipline as the existing
 |------|------|
 | `ytzone.py` | `Zone` model, styling/colour parsing. Shell-agnostic. |
 | `term.py` | `YT;zone` dispatch, `self.zones`, anchoring, clearing, pruning. |
-| `app.py` | The instanced zone render pass. |
+| `renderer.py` | The instanced zone render pass. |
 
 Parsing and the model are deliberately shell-agnostic, so the experimental GLFW
 build (`app_glfw.py`) would inherit zones for free — only the render pass is
