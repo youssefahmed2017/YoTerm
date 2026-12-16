@@ -9,6 +9,8 @@ terminal simply can't do: **genuinely smooth text gradients**, **real inline
 images**, **in-terminal video**, and **styled rectangular zones**, all drawn
 on the GPU rather than faked with block characters.
 
+![YoTerm window: GPU gradients inside the glyphs, a real photo, and a rounded zone](docs/images/window.png)
+
 ```
 python app.py
 ```
@@ -108,16 +110,16 @@ python yt_seq_tests.py
 <table>
 <tr>
 <td valign="top" align="center">
-<img src="https://raw.githubusercontent.com/youssefahmed2017/YoTerm/main/imgs/gradient.png" alt="YoTerm Gradients">
+<img src="docs/images/gradients.png" alt="Smooth GPU text gradients in YoTerm, including a vertical ramp and a diagonal ramp">
 </td>
 <td valign="top" align="center">
-<img src="https://raw.githubusercontent.com/youssefahmed2017/YoTerm/main/imgs/image.png" alt="YoTerm Images">
+<img src="docs/images/images.png" alt="A real photo in YoTerm, plus the same photo inline in a sentence">
 </td>
 <td valign="top" align="center">
-<img src="https://raw.githubusercontent.com/youssefahmed2017/YoTerm/main/imgs/videos.png" alt="YoTerm Vids">
+<img src="docs/images/video.png" alt="A video paused inside YoTerm, with the scrubber and a hover preview">
 </td>
 <td valign="top" align="center">
-<img src="https://raw.githubusercontent.com/youssefahmed2017/YoTerm/main/imgs/zones.png" alt="YoTerm Zones">
+<img src="docs/images/zones.png" alt="YoTerm zones: a rounded button, an overlay, gradient cards, and shadows">
 </td>
 </tr>
 <tr>
@@ -191,6 +193,8 @@ Shortcuts: `Ctrl+,` settings · `Ctrl+=` / `Ctrl+-` / `Ctrl+0` font zoom ·
 selected, otherwise interrupts · `Ctrl+Shift+T` / `Ctrl+Shift+W` new/close tab ·
 `Ctrl+Tab` / `Ctrl+Shift+Tab` cycle tabs · `Ctrl+1`–`Ctrl+9` pick a tab.
 
+![YoTerm settings dialog](docs/images/settings.png)
+
 ## Conformance
 
 `ansi.py` is a real test suite, not a screenshot script: it drives the terminal
@@ -215,3 +219,19 @@ re-detecting the framebuffer every frame. Zones, native video, and text
 selection live only in the Qt build (`app.py` / `renderer.py`), so this still
 isn't the shipping build. Shrinking the footprint is a goal for later.
 It needs `pip install glfw pyimgui PyOpenGL`.
+
+## Screenshots
+
+The pictures above are grabs of this window, not mock-ups. Regenerate them
+after a UI change with:
+
+```
+python scripts/update_screenshots.py
+```
+
+The script launches `app.py` and runs the `yt_seq_tests.py` demos inside it,
+then writes `docs/images/`. With no display (or a display without GLX) it
+starts Xvfb. On Windows the shell is ConPTY. `pywinpty` does not exist on
+other hosts, so there the script opens a POSIX pty with the same calls and
+runs the unchanged Qt window and GPU renderer. The glyph atlas needs
+`fonttools`, and the video shot needs PyAV (`av`).
